@@ -14,5 +14,20 @@ datasource db {
 }
 
 model Usuario {
-  id Int @id @default(autoincrement())
+  id        Int     @id @default(autoincrement())
+  nome      String
+  email     String  @unique
+  senhaHash String @map("senha_hash")
+  foto      String?
+  posts     Post[]
+}
+
+model Post {
+  id         Int      @id @default(autoincrement())
+  titulo     String
+  conteudo   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  usuarioId Int @map("usuario_id")
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 }
